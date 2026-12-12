@@ -104,6 +104,20 @@ body.armd #arm{display:flex}body.armd #cab{top:calc(env(safe-area-inset-top,0px)
 #ov h1{margin:0 0 10px;font:700 30px/1.1 Georgia,"Times New Roman",serif}
 #ov p{margin:0 0 12px}
 #go{padding:12px 28px;border:0;border-radius:24px;background:var(--ac);color:#08140a;font:700 16px system-ui,sans-serif}
+
+#joy,#jar{display:none}
+body.t #joy{display:block;position:fixed;left:calc(env(safe-area-inset-left,0px) + 34px);bottom:calc(env(safe-area-inset-bottom,0px) + 86px);width:104px;height:104px;border-radius:50%;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.16);pointer-events:none;opacity:.62;transition:opacity .15s;z-index:4}
+body.t #joy.on{opacity:.95;transition:none}
+#jkn{position:absolute;left:30px;top:30px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.85)}
+#jlk{position:absolute;left:37px;top:-50px;width:30px;height:30px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;opacity:0}
+#joy.on #jlk{opacity:1}#jlk.hot{background:rgba(255,210,90,.55);border-style:solid}
+body.t #jar.on{display:block;position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px);background:rgba(0,0,0,.5);color:#fff;font:600 12px system-ui,sans-serif;padding:4px 12px;border-radius:12px;pointer-events:none;z-index:5}
+body.t #br{display:none!important}
+body.t .tb{display:block!important;width:158px;height:150px;right:calc(env(safe-area-inset-right,0px) + 12px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important}
+body.t .tb button{position:absolute;width:52px!important;height:52px!important;border-radius:50%!important;padding:0 3px!important;font:600 11px/1.1 system-ui,sans-serif!important;background:rgba(20,24,20,.38)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.5)!important}
+body.t .tb #bf{width:74px!important;height:74px!important;right:0;bottom:0;background:rgba(200,60,50,.55)!important}
+body.t .tb #bj{right:84px;bottom:2px}body.t .tb #ba{right:70px;bottom:64px}body.t .tb #be{right:10px;bottom:88px}
+body.t .tb #ba.hl{background:rgba(120,200,90,.7)!important}
 </style>
 </head>
 <body>
@@ -116,6 +130,7 @@ body.armd #arm{display:flex}body.armd #cab{top:calc(env(safe-area-inset-top,0px)
 <div id='wrmR' style='display:none'><span>Тепло</span><b><i id='bt' style='background:#7fd3ff'></i></b></div>
 </div>
 <div id="clk">09:00</div><div id='worn'><button id='arm' title='Броня вдягнена — натисніть, щоб зняти' aria-label='Зняти броню'><svg viewBox='0 0 32 32' width='30' height='30'><path d='M9 4l4 2h6l4-2 6 4-3 6-3-1v15H9V13l-3 1-3-6z' fill='#8d8a84' stroke='#2a2622' stroke-width='1.4' stroke-linejoin='round'/><path d='M13 6c1 3 5 3 6 0M12 13v14M16 12v16M20 13v14' stroke='#5e5a54' stroke-width='1.2' fill='none'/></svg></button><button id='fur' title='Шуба вдягнена — натисніть, щоб зняти' aria-label='Зняти шубу'><svg viewBox='0 0 32 32' width='30' height='30'><path d='M11 4h10l3 3 5 5-3 4-3-2v15H9V14l-3 2-3-4 5-5z' fill='#7a5534' stroke='#2a1c10' stroke-width='1.4' stroke-linejoin='round'/><path d='M16 6v23M12 5l4 5 4-5' stroke='#e8dcc8' stroke-width='2' fill='none'/></svg></button></div><canvas id='mm' title='Мапа: торкніться, щоб змінити масштаб'></canvas><div id='glm' style='position:fixed;right:10px;display:none;background:rgba(230,246,255,.85);color:#164a6e;border-radius:12px;padding:3px 9px;font:600 12px system-ui,sans-serif;pointer-events:none'></div><div id='cab'><i id='ca'>&#8593;</i><span id='cd'></span></div><button id='pz'>II</button><div id="pr"></div><div id='it'></div>
+<div id='joy' aria-hidden='true'><div id='jlk'><svg viewBox='0 0 24 24' width='16' height='16' fill='none' stroke='#fff' stroke-width='2'><rect x='5' y='11' width='14' height='10' rx='2'/><path d='M8 11V7a4 4 0 0 1 8 0v4'/></svg></div><div id='jkn'></div></div><div id='jar' aria-hidden='true'>Автобіг · торкніться, щоб зупинитися</div>
 <div class="tb"><button id="bj">Стрибок</button><button id="br">Біг</button><button id='ba'>Взяти</button><button id='be'>Їсти</button><button id='bf'>Атака</button></div>
 <div id='inv'><button id='s1' class='sl on'><b>1 ∞</b>Дробовик</button><button id='s2' class='sl'><b>2</b>Сокира</button><button id='s3' class='sl'><b>3</b>Руки</button><button id='s4' class='sl'><b>4</b>Запальничка</button><button id='s5' class='sl' style='display:none'><b>5</b>Револьвер</button><button id='s6' class='sl' style='display:none'><b>6</b><span>Дрова</span></button><button id='s7' class='sl' style='display:none'><b>7</b><span>Сире м’ясо</span></button><button id='s8' class='sl' style='display:none'><b>8</b><span>Смажене</span></button><button id='s9' class='sl' style='display:none'><b>9</b><span>Забор</span></button><button id='s10' class='sl' style='display:none'><b>0</b><span>Шипи</span></button><button id='s11' class='sl' style='display:none'><b>−</b><span>Полиця</span></button><button id='s12' class='sl' style='display:none'><b>=</b><span>Верстат</span></button><button id='s13' class='sl' style='display:none'><b>L</b><span>Ліхтар</span></button><button id='s14' class='sl' style='display:none'><b>B</b><span>Вовча броня</span></button><button id='s15' class='sl' style='display:none'><b>R</b><span>Спис</span></button><button id='s16' class='sl' style='display:none'><b>T</b><span>Кайло</span></button><button id='s17' class='sl' style='display:none'><b>K</b><span>Ніж</span></button><button id='s18' class='sl' style='display:none'><b>U</b><span>Шуба</span></button></div>
 <div id='hurt'></div><div id='frost'></div>
@@ -425,9 +440,15 @@ let drag=null;cv.addEventListener('mousedown',e=>{drag={x:e.clientX,y:e.clientY}
 addEventListener('wheel',e=>{if(run&&mode=='k')cyc(e.deltaY>0?1:-1)},{passive:true});
 document.addEventListener('pointerlockchange',()=>{if(mode=='k'&&run&&!dead&&document.pointerLockElement!=cv)E('pz').click()});
 addEventListener('mousemove',e=>{const k=.0022*msens;if(document.pointerLockElement==cv){yaw-=e.movementX*k;pitch=cl(pitch-e.movementY*k,-1.5,1.5)}else if(drag&&run&&mode=='k'){yaw-=(e.clientX-drag.x)*k*1.6;pitch=cl(pitch-(e.clientY-drag.y)*k*1.6,-1.5,1.5);drag.x=e.clientX;drag.y=e.clientY}});
-cv.addEventListener('touchstart',e=>{if(mode!='t')return;for(const t of e.changedTouches){const q={id:t.identifier,x:t.clientX,y:t.clientY};if(t.clientX<innerWidth/2&&!js)js=q;else if(!lk)lk=q}e.preventDefault()},{passive:false});
-cv.addEventListener('touchmove',e=>{if(mode!='t')return;for(const t of e.changedTouches){if(js&&t.identifier==js.id){mv.x=cl((t.clientX-js.x)/50,-1,1);mv.y=cl((t.clientY-js.y)/50,-1,1)}else if(lk&&t.identifier==lk.id){yaw-=(t.clientX-lk.x)*.005;pitch=cl(pitch-(t.clientY-lk.y)*.005,-1.5,1.5);lk.x=t.clientX;lk.y=t.clientY}}e.preventDefault()},{passive:false});
-const tend=e=>{for(const t of e.changedTouches){if(js&&t.identifier==js.id){js=null;mv.x=mv.y=0}if(lk&&t.identifier==lk.id)lk=null}};
+cv.addEventListener('touchstart',e=>{if(mode!='t')return;for(const t of e.changedTouches){const q={id:t.identifier,x:t.clientX,y:t.clientY};if(t.clientX<innerWidth*.45&&!js){js=q;joyStart(q)}else if(!lk)lk=q}e.preventDefault()},{passive:false});
+cv.addEventListener('touchmove',e=>{if(mode!='t')return;for(const t of e.changedTouches){if(js&&t.identifier==js.id){joyMove(t.clientX-js.x,t.clientY-js.y)}else if(lk&&t.identifier==lk.id){yaw-=(t.clientX-lk.x)*.005;pitch=cl(pitch-(t.clientY-lk.y)*.005,-1.5,1.5);lk.x=t.clientX;lk.y=t.clientY}}e.preventDefault()},{passive:false});
+// плаваючий джойстик з автобігом
+let JRUN=false,JAUTO=false,jdx=0,jdy=0;const JR=46;
+function joyHome(){const J=E('joy');J.style.left='';J.style.top='';J.style.bottom='';J.classList.remove('on');E('jkn').style.transform='';E('jlk').classList.remove('hot')}
+function joyStart(q){if(JAUTO){JAUTO=false;JRUN=false;mv.x=mv.y=0;E('jar').classList.remove('on')}const J=E('joy');J.style.left=(q.x-52)+'px';J.style.top=(q.y-52)+'px';J.style.bottom='auto';J.classList.add('on');jdx=jdy=0}
+function joyMove(dx,dy){jdx=dx;jdy=dy;const d=Math.hypot(dx,dy),k=d>JR?JR/d:1;mv.x=dx*k/JR;mv.y=dy*k/JR;JRUN=d>=JR*.92;E('jkn').style.transform='translate('+(dx*k)+'px,'+(dy*k)+'px)';E('jlk').classList.toggle('hot',dy<-JR-22&&Math.abs(dx)<32)}
+function joyEnd(){if(jdy<-JR-22&&Math.abs(jdx)<32){JAUTO=true;JRUN=true;mv.x=0;mv.y=-1;E('jar').classList.add('on')}else{JRUN=false;mv.x=mv.y=0}joyHome()}
+const tend=e=>{for(const t of e.changedTouches){if(js&&t.identifier==js.id){js=null;joyEnd()}if(lk&&t.identifier==lk.id)lk=null}};
 cv.addEventListener('touchend',tend);cv.addEventListener('touchcancel',tend);
 E('bj').onpointerdown=e=>{jq=1;e.preventDefault()};E('ba').onpointerdown=e=>{act();e.preventDefault()};
 E('br').onpointerdown=e=>{runT=!runT;E('br').classList.toggle('on',runT);e.preventDefault()};
@@ -449,7 +470,7 @@ let ix=(keys.KeyD?1:0)-(keys.KeyA?1:0)+mv.x,iz=(keys.KeyW||keys.ArrowUp?1:0)-(ke
 const il=Math.hypot(ix,iz);if(il>1){ix/=il;iz/=il}
 const gy=GH(p.x,p.z),wet=p.y<WL,deep=wet&&WL-gy>1.2;
 if(st<=0)exh=true;else if(st>25)exh=false;
-const onSp=STR.some(Q=>Q.t=='s'&&inStr(Q,p.x,p.z,.2)),rnK=(keys.ShiftLeft||runT)&&il>.1,rn=rnK&&!wet,fsw=deep&&rnK&&st>4,sp=(deep?(fsw?6.2:3.6):wet?2:rn?5.5:2.2)*(onSp?.45:1);swim=deep;if(deep&&!wasSw)msg('Ви пливете. Біг — швидке плавання (витрачає сили)');wasSw=deep;
+const onSp=STR.some(Q=>Q.t=='s'&&inStr(Q,p.x,p.z,.2)),rnK=(keys.ShiftLeft||runT||(mode=='t'&&JRUN))&&il>.1,rn=rnK&&!wet,fsw=deep&&rnK&&st>4,sp=(deep?(fsw?6.2:3.6):wet?2:rn?5.5:2.2)*(onSp?.45:1);swim=deep;if(deep&&!wasSw)msg('Ви пливете. Біг — швидке плавання (витрачає сили)');wasSw=deep;
 const tx=(fx*iz+Math.cos(yaw)*ix)*sp,tz=(fz*iz-Math.sin(yaw)*ix)*sp,a=Math.min(1,(gr||wet?8:1.2)*dt);
 p.vx+=(tx-p.vx)*a;p.vz+=(tz-p.vz)*a;isRun=rn||fsw;
 if(deep){p.vy+=(WL-1.25-p.y)*8*dt;p.vy*=Math.pow(.05,dt);if(jq)p.vy=2.4;gr=false}
@@ -576,7 +597,7 @@ addEventListener('keydown',()=>pad=false);addEventListener('mousedown',()=>pad=f
 function setMode(m){const ch=m!=mode;mode=m;
 document.body.classList.toggle('t',m=='t');document.body.classList.toggle('k',m=='k');if(ch&&typeof msg=='function'&&run)msg(m=='t'?'Керування: сенсорний екран':m=='p'?'Керування: геймпад':'Керування: клавіатура й миша');
 E('mk').textContent='Керування визначено автоматично: '+(m=='t'?'сенсорний екран':m=='p'?'геймпад':'клавіатура й миша')+'.';if(m!='k')document.exitPointerLock&&document.pointerLockElement&&document.exitPointerLock();
-js=lk=null;mv.x=mv.y=0;pb=[];
+js=lk=null;mv.x=mv.y=0;pb=[];if(typeof JAUTO!='undefined'){JAUTO=false;JRUN=false;E('jar').classList.remove('on')}
 E('mh').textContent=m=='k'?'Миша — огляд, ЛКМ — атака, коліщатко — зміна предмета. W A S D — ходьба, Shift — біг (C — увімкнути біг постійно), Пробіл — стрибок, E — взяти, F — їсти, 1–9, 0, −, =, L — предмети (L — ліхтар, B — вовча броня, R — спис, T — кайло, K — ніж, U — шуба, 5 — револьвер, 6 — дрова, 7 — сире м’ясо, 8 — смажене, 9 — забор, 0 — шипи, − — полиця, = — верстат), Q — порожні руки, Esc або P — пауза.':m=='t'?'Лівий палець — ходьба, правий — огляд. Праворуч кнопки: стрибок, біг, взяти, атака. Внизу вибір: 1 дробовик, 2 сокира, 3 руки.':'DualSense: лівий стік — ходьба, правий — огляд, ✕ — стрибок, □ — взяти, R2 — атака, △ — зброя, ↓ — порожні руки, L3 — біг, ○ — їсти, ↑ — запальничка. Натисніть ✕, щоб почати.';if(m!='p')E('mh').textContent+=' Маєте геймпад? Натисніть на ньому будь-яку кнопку.'}
 setMode(mode);
 // Автоматичне розпізнавання: перемикаємось на те, чим гравець користується зараз
