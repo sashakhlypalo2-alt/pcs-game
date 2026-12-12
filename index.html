@@ -449,11 +449,11 @@ cv.addEventListener('touchmove',e=>{if(mode!='t')return;for(const t of e.changed
 // плаваючий джойстик з автобігом
 let JRUN=false,JAUTO=false,jdx=0,jdy=0;const JR=46;
 function joyHome(){const J=E('joy');J.style.left='';J.style.top='';J.style.bottom='';J.classList.remove('on');E('jkn').style.transform='';E('jlk').classList.remove('hot')}
-let jT0=0,jIv=0,jWas=false;
-function joyStart(q){jWas=JAUTO;if(JAUTO){JAUTO=false;JRUN=false;mv.x=mv.y=0;E('jar').classList.remove('on')}const J=E('joy');J.style.left=(q.x-52)+'px';J.style.top=(q.y-52)+'px';J.style.bottom='auto';J.classList.add('on');jdx=jdy=0;
-jT0=performance.now();clearInterval(jIv);jIv=setInterval(()=>{if(!js||JAUTO||jWas){J.style.setProperty('--jp',0);return}const k=Math.min(1,(performance.now()-jT0)/2000);J.style.setProperty('--jp',Math.round(k*100));
-if(k>=1){JAUTO=true;JRUN=true;E('jar').classList.add('on');J.style.setProperty('--jp',0);rumble(120,.5,.3);msg('Автобіг увімкнено: відпустіть джойстик, і персонаж бігтиме сам')}},50)}
-function joyMove(dx,dy){jdx=dx;jdy=dy;const d=Math.hypot(dx,dy),k=d>JR?JR/d:1;mv.x=dx*k/JR;mv.y=dy*k/JR;JRUN=JAUTO||d>=JR*.92;E('jkn').style.transform='translate('+(dx*k)+'px,'+(dy*k)+'px)'}
+let jT0=0,jIv=0,jWas=false,jMov=false;
+function joyStart(q){jWas=JAUTO;if(JAUTO){JAUTO=false;JRUN=false;mv.x=mv.y=0;E('jar').classList.remove('on')}const J=E('joy');J.style.left=(q.x-52)+'px';J.style.top=(q.y-52)+'px';J.style.bottom='auto';J.classList.add('on');jdx=jdy=0;jMov=false;
+jT0=performance.now();clearInterval(jIv);jIv=setInterval(()=>{if(!js||JAUTO||jWas||jMov){J.style.setProperty('--jp',0);return}const k=Math.min(1,(performance.now()-jT0)/2000);J.style.setProperty('--jp',Math.round(k*100));
+if(k>=1){JAUTO=true;JRUN=true;E('jar').classList.add('on');J.style.setProperty('--jp',0);rumble(120,.5,.3);msg('Автобіг увімкнено: відпустіть палець, і персонаж бігтиме вперед сам')}},50)}
+function joyMove(dx,dy){jdx=dx;jdy=dy;const d=Math.hypot(dx,dy);if(d>12)jMov=true;const d_=d,k=d>JR?JR/d:1;mv.x=dx*k/JR;mv.y=dy*k/JR;if(!jMov){mv.x=mv.y=0}JRUN=JAUTO||d>=JR*.92;E('jkn').style.transform='translate('+(dx*k)+'px,'+(dy*k)+'px)'}
 function joyEnd(){clearInterval(jIv);E('joy').style.setProperty('--jp',0);if(JAUTO){JRUN=true;mv.x=0;mv.y=-1}else{JRUN=false;mv.x=mv.y=0}joyHome()}
 const tend=e=>{for(const t of e.changedTouches){if(js&&t.identifier==js.id){js=null;joyEnd()}if(lk&&t.identifier==lk.id)lk=null}};
 cv.addEventListener('touchend',tend);cv.addEventListener('touchcancel',tend);
