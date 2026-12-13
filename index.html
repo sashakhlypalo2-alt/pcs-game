@@ -1302,18 +1302,21 @@ const trW=(k,n)=>ITEMS.find(q=>q[0]==k)[1]+(n>1?' ×'+n:'');
 const TRSAY=['Ну що, мисливцю, є чим поміняти?','Бивні, ікла, шкури — беру все, що чесно здобуто.','Мій ніж бачив більше зим, ніж ти. Торгуймося.','Сьогодні я тут, а завтра — деінде. Не барися.','Шкура до шкури — от і шуба. А в мене є готова.','Обсидіан? Гарний камінь. Даю за нього добру ціну.'];
 const TR={x:0,z:0,y:0,h:0,day:-1,stock:TRADES.map(t=>t[2]),wt:0,tx:0,tz:0,hx:0,hz:0,ph:0,say:''};
 let tradeOpen=false,trSel=0;
-function trSpot(cx,cz,r0,r1){for(let n=0;n<400;n++){const a=Math.random()*6.283,r=r0+Math.random()*(r1-r0),x=cl(cx+Math.sin(a)*r,-510,510),z=cl(cz+Math.cos(a)*r,-520,510);
-const h=H(x,z);if(h<WL+.8||glac(x,z)>.05||nearCab(x,z,3))continue;if(Math.abs(H(x+2,z)-H(x-2,z))+Math.abs(H(x,z+2)-H(x,z-2))>1.6)continue;return[x,z]}return[cx+30,cz]}
+const trDry=(x,z)=>{if(H(x,z)<WL+.8)return false;for(let k=0;k<8;k++){const a=k/8*6.283;if(H(x+Math.sin(a)*6,z+Math.cos(a)*6)<WL+.6)return false}return true};
+function trSpot(cx,cz,r0,r1){for(let n=0;n<500;n++){const a=Math.random()*6.283,r=r0+Math.random()*(r1-r0),x=cl(cx+Math.sin(a)*r,-510,510),z=cl(cz+Math.cos(a)*r,-520,510);
+if(glac(x,z)>.05||nearCab(x,z,3)||!trDry(x,z))continue;if(Math.abs(H(x+2,z)-H(x-2,z))+Math.abs(H(x,z+2)-H(x,z-2))>1.6)continue;return[x,z]}
+// запасний варіант: шукаємо будь-яке сухе місце все далі від центру
+for(let r=10;r<600;r+=10)for(let k=0;k<24;k++){const a=k/24*6.283,x=cl(cx+Math.sin(a)*r,-510,510),z=cl(cz+Math.cos(a)*r,-520,510);if(glac(x,z)<.05&&!nearCab(x,z,3)&&trDry(x,z))return[x,z]}return[0,0]}
 function trMove(first){const[x,z]=first?trSpot(0,0,30,48):trSpot(cl(p.x,-450,450),cl(p.z,-450,450),90,200);TR.hx=TR.x=TR.tx=x;TR.hz=TR.z=TR.tz=z;TR.day=dayN;TR.stock=TRADES.map(t=>t[2]);TR.h=Math.random()*6.283}
 const trSave=()=>({x:+TR.hx.toFixed(1),z:+TR.hz.toFixed(1),d:TR.day,s:TR.stock});
 function trLoad(q){if(!q)return;TR.hx=TR.x=TR.tx=q.x;TR.hz=TR.z=TR.tz=q.z;TR.day=q.d;if(Array.isArray(q.s))TR.stock=TRADES.map((t,i)=>q.s[i]??t[2])}
 const trDist=()=>Math.hypot(TR.x-p.x,TR.z-p.z);
 function nearTr(){const dx=TR.x-p.x,dz=TR.z-p.z,d=Math.hypot(dx,dz);if(d>2.6||Math.abs(p.y-TR.y)>1.6)return false;return d<1.1||(dx*-Math.sin(yaw)+dz*-Math.cos(yaw))/d>.45}
-function trStep(dt){if(!window.MPGUEST){if(TR.day<0)trMove(true);else if(TR.day!=dayN&&trDist()>70&&!(window.MPN&&MPN(TR.x,TR.z).d<70))trMove(false)}
+function trStep(dt){if(!window.MPGUEST){if(TR.day>=0&&(H(TR.hx,TR.hz)<WL+.6||H(TR.x,TR.z)<WL+.4)){const[x,z]=trSpot(TR.hx,TR.hz,0,40);TR.hx=TR.x=TR.tx=x;TR.hz=TR.z=TR.tz=z}if(TR.day<0)trMove(true);else if(TR.day!=dayN&&trDist()>70&&!(window.MPN&&MPN(TR.x,TR.z).d<70))trMove(false)}
 const d=trDist(),R=TRG.root;let sp=0;
 if(d<9||tradeOpen){const want=Math.atan2(p.x-TR.x,p.z-TR.z);let df=((want-TR.h+Math.PI)%6.283+6.283)%6.283-Math.PI;TR.h+=df*Math.min(1,dt*4)}
-else{if((TR.wt-=dt)<=0){TR.wt=4+Math.random()*7;const a=Math.random()*6.283,r=Math.random()*5;TR.tx=TR.hx+Math.sin(a)*r;TR.tz=TR.hz+Math.cos(a)*r}
-const dx=TR.tx-TR.x,dz=TR.tz-TR.z,L=Math.hypot(dx,dz);if(L>.3){const want=Math.atan2(dx,dz);let df=((want-TR.h+Math.PI)%6.283+6.283)%6.283-Math.PI;TR.h+=df*Math.min(1,dt*3);sp=.85;TR.x+=Math.sin(TR.h)*sp*dt;TR.z+=Math.cos(TR.h)*sp*dt}}
+else{if((TR.wt-=dt)<=0){TR.wt=4+Math.random()*7;const a=Math.random()*6.283,r=Math.random()*5,tx=TR.hx+Math.sin(a)*r,tz=TR.hz+Math.cos(a)*r;if(H(tx,tz)>=WL+.6){TR.tx=tx;TR.tz=tz}else{TR.tx=TR.hx;TR.tz=TR.hz}}
+const dx=TR.tx-TR.x,dz=TR.tz-TR.z,L=Math.hypot(dx,dz);if(L>.3){const want=Math.atan2(dx,dz);let df=((want-TR.h+Math.PI)%6.283+6.283)%6.283-Math.PI;TR.h+=df*Math.min(1,dt*3);sp=.85;const nx=TR.x+Math.sin(TR.h)*sp*dt,nz=TR.z+Math.cos(TR.h)*sp*dt;if(H(nx,nz)>=WL+.5){TR.x=nx;TR.z=nz}else{TR.tx=TR.hx;TR.tz=TR.hz;sp=0}}}
 // не даємо пройти крізь торговця
 if(d<.55&&d>1e-3){p.x=TR.x+(p.x-TR.x)/d*.55;p.z=TR.z+(p.z-TR.z)/d*.55}
 TR.ph+=dt*(sp?sp*5.2:0);const sw=sp?Math.sin(TR.ph)*.5:0,t=performance.now()/1000;
