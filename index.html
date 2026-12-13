@@ -1596,7 +1596,9 @@ try{room.presence({g:null})}catch(e){}room.onPeers(()=>{friends();upd()},()=>{})
 {const nk=$('nk');nk.value=lget('pcs-nick')||'';nk.oninput=()=>lset('pcs-nick',nk.value.trim().slice(0,20));
 $('jgo').onclick=()=>{const c=$('jcode').value.trim().toLowerCase().replace(/[^a-z0-9]/g,'');const sd=parseInt(c,36);if(!c||!(sd>0)||sd>4e9){$('jcode').focus();return}
 if(!(lget('pcs-nick')||'').trim()){nk.focus();nk.placeholder='Спершу введіть своє ім’я';return}
-let w=IDX.find(q=>q.seed==sd);if(!w){w={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:('Світ друга '+c.toUpperCase()).slice(0,40),seed:sd,guest:1,created:Date.now(),played:Date.now(),day:1};IDX.push(w);saveIdx();pushIdx()}start(w)}}
+let w=IDX.find(q=>q.seed==sd);if(!w){w={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name:('Світ друга '+c.toUpperCase()).slice(0,40),seed:sd,guest:1,created:Date.now(),played:Date.now(),day:1};IDX.push(w);saveIdx();pushIdx()}start(w)}
+{const m=/^#w-([a-z0-9]+)$/i.exec(location.hash);if(m){try{history.replaceState(null,'',location.pathname)}catch(e){}$('jcode').value=m[1].toUpperCase();
+if((lget('pcs-nick')||'').trim())setTimeout(()=>$('jgo').click(),400);else{nk.focus();nk.placeholder='Введіть своє ім’я';$('mps').textContent='Вас запросили у світ '+m[1].toUpperCase()+'. Введіть своє ім’я і натисніть «Приєднатися».'}}}}
 async function pushIdx(){if(cloud!='on')return;try{await cSet('index',{json:JSON.stringify(IDX),del:JSON.stringify(DEL.slice(-200))})}catch(e){}}
 async function sync(){const d=await cGet('index');const cw=d&&d.json?JSON.parse(d.json):[],cd=d&&d.del?JSON.parse(d.del):[];const dels=new Set([...DEL,...cd]);DEL=[...dels];
 const m=new Map();for(const w of[...cw,...IDX]){if(dels.has(w.id))continue;const o=m.get(w.id);if(!o||(w.played||0)>(o.played||0))m.set(w.id,Object.assign({},o||{},w))}
@@ -1636,9 +1638,12 @@ flush:()=>TO((async()=>{while(busy)await new Promise(r=>setTimeout(r,100));await
 $('wc').onclick=()=>{const name=($('wn').value.trim()||'Світ '+(IDX.length+1)).slice(0,28),w={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,seed:1+Math.floor(Math.random()*2e9),created:Date.now(),played:Date.now(),day:1};
 IDX.push(w);saveIdx();pushIdx();start(w)};$('wn').addEventListener('keydown',e=>{if(e.key=='Enter')$('wc').click()});list()})();
 </script>
-<div id='wcd' style='position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:none;background:rgba(0,0,0,.62);color:#fff;padding:8px 14px;border-radius:14px;font:600 14px system-ui,sans-serif;text-align:center;pointer-events:none;max-width:92vw'></div>
-<script>(()=>{const el=document.getElementById('wcd'),t0=Date.now();setInterval(()=>{const N=window.PCS_NET,ov=document.getElementById('ov'),ld=document.getElementById('load'),mn=document.getElementById('menu');
-if(!N||!N.code()||(mn&&mn.style.display!='none')||(ld&&ld.style.display!='none')){el.style.display='none';return}const show=(ov&&ov.style.display!='none')||Date.now()-t0<0;
-const st=N.up()?('онлайн, гравців поруч: '+N.count()):'з’єднуємося…';el.textContent='Код світу для друзів: '+N.code().toUpperCase()+' · '+st;el.style.display=show?'block':'none'},500)})();</script>
+<script>(()=>{setInterval(()=>{const N=window.PCS_NET,go=document.getElementById('go');if(!N||!go)return;
+let w=document.getElementById('wcp'),b=document.getElementById('flink');
+if(!w){w=document.createElement('p');w.id='wcp';w.style.cssText='margin:6px 0 10px;font:600 14px system-ui,sans-serif';go.insertAdjacentElement('beforebegin',w)}
+if(!b){b=document.createElement('button');b.id='flink';b.className='sec';b.style.cssText='display:block;margin:10px auto 0';b.textContent='Посилання для друга';go.insertAdjacentElement('afterend',b);
+b.onclick=()=>{const u=location.origin+location.pathname+'#w-'+N.code();const done=()=>{b.textContent='Скопійовано! Надішліть другові';setTimeout(()=>b.textContent='Посилання для друга',2500)};
+try{navigator.clipboard.writeText(u).then(done,()=>prompt('Скопіюйте посилання:',u))}catch(e){prompt('Скопіюйте посилання:',u)}}}
+const on=!!N.code();w.style.display=b.style.display=on?'block':'none';if(on)w.textContent='Код світу для друзів: '+N.code().toUpperCase()+' · '+(N.up()?'онлайн, гравців поруч: '+N.count():'з’єднуємося…')},500)})();</script>
 </body>
 </html>
