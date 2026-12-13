@@ -486,7 +486,7 @@ const mq=q=>{try{return matchMedia(q).matches}catch(e){return false}};
 const touch=mq('(pointer:coarse)')&&!mq('(any-pointer:fine)')||(!window.matchMedia&&('ontouchstart' in window||navigator.maxTouchPoints>0));
 let mode=touch?'t':'k',msens=1;try{if([...(navigator.getGamepads?navigator.getGamepads():[])].some(x=>x&&x.connected))mode='p';const q=parseFloat(localStorage.getItem('rw-sens'));if(q>0)msens=q}catch(e){}
 const keys={},mv={x:0,y:0};let yaw=-3.08,pitch=-.05,jq=0,runT=false,js=null,lk=null,run=false,dead=false;
-addEventListener('keydown',e=>{keys[e.code]=1;if(e.code=='Space'){jq=1;e.preventDefault()}if(e.code=='KeyE')act()});
+addEventListener('keydown',e=>{keys[e.code]=1;if(e.code=='Space'){if(!e.repeat)jq=1;e.preventDefault()}if(e.code=='KeyE')act()});
 addEventListener('keyup',e=>keys[e.code]=0);
 const lockP=()=>{try{const r=cv.requestPointerLock&&cv.requestPointerLock();r&&r.catch&&r.catch(()=>{})}catch(e){}};
 cv.addEventListener('click',()=>{if(mode=='k'&&run&&document.pointerLockElement!=cv)lockP()});
@@ -535,14 +535,14 @@ const onSp=STR.some(Q=>Q.t=='s'&&inStr(Q,p.x,p.z,.2)),rnK=(keys.ShiftLeft||runT|
 const tx=(fx*iz+Math.cos(yaw)*ix)*sp,tz=(fz*iz-Math.sin(yaw)*ix)*sp,a=Math.min(1,(gr||wet?8:1.2)*dt);
 p.vx+=(tx-p.vx)*a;p.vz+=(tz-p.vz)*a;isRun=rn||fsw;
 if(deep){p.vy+=(WL-1.25-p.y)*8*dt;p.vy*=Math.pow(.05,dt);if(jq)p.vy=2.4;gr=false}
-else{if(jq&&gr){p.vy=3.4;gr=false}p.vy-=9.81*dt}
+else{if(jq&&gr){p.vy=3.4;gr=false;window.DJ=1}else if(jq&&window.DJ){p.vy=Math.max(p.vy,0)+3.2;window.DJ=0;puff(p.x,p.y+.1,p.z,[.85,.85,.8]);rumble(40,.3,.2)}p.vy-=9.81*dt}
 jq=0;
 let nx=cl(p.x+p.vx*dt,-585,585),nz=cl(p.z+p.vz*dt,-1785,585);const ds=Math.hypot(nx-p.x,nz-p.z);
 if(!deep&&ds>1e-4&&(GH(nx,nz)-gy)/ds>1.1){nx=p.x;nz=p.z;p.vx=p.vz=0}
 for(const c of cols){const dx=nx-c.x,dz=nz-c.z,d=Math.hypot(dx,dz),m=c.r+.35;if(d<m&&d>1e-4){nx=c.x+dx/d*m;nz=c.z+dz/d*m}}
 [nx,nz]=cabPush(nx,nz,p.y);[nx,nz]=strPush(nx,nz,.3);
 p.x=nx;p.z=nz;p.y+=p.vy*dt;
-if(!deep){const g2=GH(p.x,p.z)+(onSp?.32:0);if(p.y<=g2){if(p.vy<-8){hp-=(-p.vy-8)*9;rumble(250,.8,.8)}p.y=g2;p.vy=0;gr=true}else if(p.y>g2+.25)gr=false}
+if(!deep){const g2=GH(p.x,p.z)+(onSp?.32:0);if(p.y<=g2){if(p.vy<-8){hp-=(-p.vy-8)*9;rumble(250,.8,.8)}p.y=g2;p.vy=0;gr=true;window.DJ=1}else if(p.y>g2+.25)gr=false}
 const mg=Math.hypot(p.vx,p.vz);bob+=mg*dt*1.4;
 if(rn)st=Math.min(100,st+8*dt);else if(deep)st-=(fsw?7:il>.1?1.6:.8)*dt;else st+=(il>.1?8:16)*dt;st=cl(st,0,100);
 if(deep&&st<=0)hp-=6*dt;
@@ -664,7 +664,7 @@ function setMode(m){const ch=m!=mode;mode=m;
 document.body.classList.toggle('t',m=='t');document.body.classList.toggle('k',m=='k');if(ch&&typeof msg=='function'&&run)msg(m=='t'?'Керування: сенсорний екран':m=='p'?'Керування: геймпад':'Керування: клавіатура й миша');
 E('mk').textContent='Керування визначено автоматично: '+(m=='t'?'сенсорний екран':m=='p'?'геймпад':'клавіатура й миша')+'.';if(m!='k')document.exitPointerLock&&document.pointerLockElement&&document.exitPointerLock();
 js=lk=null;mv.x=mv.y=0;pb=[];if(typeof JAUTO!='undefined'){JAUTO=false;JRUN=false;E('jar').classList.remove('on')}
-E('mh').textContent=m=='k'?'Миша — огляд, ЛКМ — атака, коліщатко — зміна предмета. W A S D — ходьба, Shift — біг (C — увімкнути біг постійно), Пробіл — стрибок, E — взяти, F — їсти, 1–9, 0, −, =, L — предмети (L — ліхтар, B — вовча броня, R — спис, T — кайло, K — ніж, U — шуба, 5 — револьвер, 6 — дрова, 7 — сире м’ясо, 8 — смажене, 9 — забор, 0 — шипи, − — полиця, = — верстат), Q — порожні руки, Esc або P — пауза.':m=='t'?'Ліворуч джойстик: торкніться кола й ведіть — іти, до краю — бігти, затиснути без руху на 1 с — автобіг. Правий палець — огляд. Атака є з обох боків: утримуйте її й ведіть пальцем, щоб цілитися. Внизу — вибір предметів.':'DualSense: лівий стік — ходьба, правий — огляд, ✕ — стрибок, □ — взяти, R2 — атака, △ — зброя, ↓ — порожні руки, L3 — біг, ○ — їсти, ↑ — запальничка. Натисніть ✕, щоб почати.';if(m!='p')E('mh').textContent+=' Маєте геймпад? Натисніть на ньому будь-яку кнопку.'}
+E('mh').textContent=m=='k'?'Миша — огляд, ЛКМ — атака, коліщатко — зміна предмета. W A S D — ходьба, Shift — біг (C — увімкнути біг постійно), Пробіл — стрибок, E — взяти, F — їсти, 1–9, 0, −, =, L — предмети (L — ліхтар, B — вовча броня, R — спис, T — кайло, K — ніж, U — шуба, 5 — револьвер, 6 — дрова, 7 — сире м’ясо, 8 — смажене, 9 — забор, 0 — шипи, − — полиця, = — верстат), Q — порожні руки, Esc або P — пауза.':m=='t'?'Ліворуч джойстик: торкніться кола й ведіть — іти, до краю — бігти, затиснути без руху на 1 с — автобіг. Стрибок у повітрі ще раз — подвійний стрибок. Правий палець — огляд. Атака є з обох боків: утримуйте її й ведіть пальцем, щоб цілитися. Внизу — вибір предметів.':'DualSense: лівий стік — ходьба, правий — огляд, ✕ — стрибок, □ — взяти, R2 — атака, △ — зброя, ↓ — порожні руки, L3 — біг, ○ — їсти, ↑ — запальничка. Натисніть ✕, щоб почати.';if(m!='p')E('mh').textContent+=' Маєте геймпад? Натисніть на ньому будь-яку кнопку.'}
 setMode(mode);
 // Автоматичне розпізнавання: перемикаємось на те, чим гравець користується зараз
 addEventListener('touchstart',()=>{if(mode!='t')setMode('t')},{capture:true,passive:true});
@@ -1720,7 +1720,7 @@ let st=lget('pcs-w-'+w.id);if(cloud=='on'){try{const d=await cGet('w_'+w.id);if(
 window.PCS_STATE=st||null;$('menu').style.display='none';window.PCS_SEED=w.seed;window.PCS_GUEST=!!w.guest;window.PCS_WN=w.orig||w.name;window.PCS_WORLD=(storeOK||cloud=='on')?w.id:null;window.PCS_NAME=w.name;
 runStages($('gsrc').textContent,w.name)}
 // екран завантаження: світ будується частинами, між ними оновлюється смужка
-const TIPS=['На телефоні затисніть джойстик на 1 секунду, не рухаючи пальцем, — увімкнеться автобіг. Зупинитися — коротко торкніться джойстика.','Золоті самородки дрібні, але виблискують. Шукайте іскорки в траві й на снігу: за золото торговець продає патрони, їжу, інструменти й навіть револьвер.','Торговець щодня стоїть на новому місці: шукайте на мапі жовтий значок із циліндром. Він міняє шкури, ікла, бивні й обсидіан на патрони, метал, ліхтарі й навіть револьвер.','Удень полюйте, а вночі ховайтеся в хатинці: з 20:30 виходять вовки, ведмеді й барси.','Сире м’ясо отруює. Покладіть його на рожен над палаючим багаттям і заберіть, коли потемніє.',
+const TIPS=['Натисніть стрибок ще раз у повітрі — буде подвійний стрибок: так легше перескочити через забор чи вибратися на скелю.','На телефоні затисніть джойстик на 1 секунду, не рухаючи пальцем, — увімкнеться автобіг. Зупинитися — коротко торкніться джойстика.','Золоті самородки дрібні, але виблискують. Шукайте іскорки в траві й на снігу: за золото торговець продає патрони, їжу, інструменти й навіть револьвер.','Торговець щодня стоїть на новому місці: шукайте на мапі жовтий значок із циліндром. Він міняє шкури, ікла, бивні й обсидіан на патрони, метал, ліхтарі й навіть револьвер.','Удень полюйте, а вночі ховайтеся в хатинці: з 20:30 виходять вовки, ведмеді й барси.','Сире м’ясо отруює. Покладіть його на рожен над палаючим багаттям і заберіть, коли потемніє.',
 'Зрубане дерево лишає колоду. Порубайте її сокирою на поліна і підберіть дрова.','Щоб розпалити багаття, візьміть дрова в руки, натисніть «Розкласти», а потім підпаліть запальничкою.',
 'У кожній хатинці стоїть верстат. Його можна забрати з собою і поставити будь-де.','Забор між деревами в густому гаю зупиняє хижаків. Через шипи ви можете перелізти, а звірі — ні.',
 'Полиця зберігає будь-які речі, щоб звільнити інвентар. Ставте її в хатинці: надворі хижаки можуть її зламати.','Метал лежить по всій карті великими шматками. З 2 металу верстат зробить ліхтар.',
