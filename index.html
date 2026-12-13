@@ -126,6 +126,50 @@ body.t .tb #bf{width:74px!important;height:74px!important;right:0;bottom:0;backg
 body.t .tb #bj{right:84px;bottom:2px}body.t .tb #ba{right:70px;bottom:64px}body.t .tb #be{right:10px;bottom:88px}
 body.t .tb #ba.hl{background:rgba(120,200,90,.7)!important}
 @media (orientation:portrait){body.t .tb{bottom:calc(env(safe-area-inset-bottom,0px) + 78px)!important}body.t .tb #bj{right:0;bottom:84px}body.t .tb #ba{right:62px;bottom:40px}body.t .tb #be{right:62px;bottom:102px}body.t #joy{bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}body.t #bf2{bottom:calc(env(safe-area-inset-bottom,0px) + 222px)}}
+
+/* ===== Новий інтерфейс (2) ===== */
+html body:not(.z1):not(.z2) #hud{left:calc(env(safe-area-inset-left,0px) + 10px);width:118px;padding:6px 8px;background:rgba(14,20,16,.55);color:#fff;border-radius:12px}
+html body:not(.z1):not(.z2) #hud div{margin:3px 0;gap:6px}html body:not(.z1):not(.z2) #hud span{width:16px;display:flex;color:#fff}html body:not(.z1):not(.z2) #hud span svg{width:14px;height:14px}html body:not(.z1):not(.z2) #hud b{height:6px;background:rgba(255,255,255,.18)}
+#topc{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:calc(env(safe-area-inset-left,0px) + 152px);display:flex;align-items:center;gap:6px}
+@media (min-width:700px){#topc{left:50%;transform:translateX(-50%)}}
+html body:not(.z1):not(.z2) #topc #clk{position:static;right:auto;padding:6px 10px;font-size:12px;background:rgba(14,20,16,.55);color:#fff;border-radius:16px;max-width:calc(100vw - 250px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body:not(.z1):not(.z2) #topc #pz{position:static;transform:none;width:32px;height:32px;border-radius:16px;background:rgba(14,20,16,.55);color:#fff;border:1px solid rgba(255,255,255,.3);font-size:12px;flex:none}
+html body:not(.z1):not(.z2) #mm{width:84px;height:84px;top:calc(env(safe-area-inset-top,0px) + 10px);right:calc(env(safe-area-inset-right,0px) + 10px)}
+html body:not(.z1):not(.z2) #cab{top:calc(env(safe-area-inset-top,0px) + 102px)!important;right:calc(env(safe-area-inset-right,0px) + 10px);background:rgba(14,20,16,.55);color:#fff;font-size:11px;padding:3px 9px}
+html body:not(.z1):not(.z2) #glm{top:calc(env(safe-area-inset-top,0px) + 128px)!important;right:calc(env(safe-area-inset-right,0px) + 10px)!important;font-size:11px!important}
+html body:not(.z1):not(.z2) #worn{top:calc(env(safe-area-inset-top,0px) + 154px)!important;right:calc(env(safe-area-inset-right,0px) + 10px)}
+html body:not(.z1):not(.z2) #worn button{width:30px;height:30px;padding:0}html body:not(.z1):not(.z2) #worn svg{width:22px;height:22px}
+html body:not(.z1):not(.z2) #it{left:calc(env(safe-area-inset-left,0px) + 10px)!important;right:auto!important;top:calc(env(safe-area-inset-top,0px) + 104px)!important;bottom:auto!important;transform:none!important;font-size:11px!important;padding:3px 8px!important;background:rgba(14,20,16,.5);color:#fff;white-space:pre-line!important;text-align:left!important;max-width:140px;border-radius:10px}
+html body:not(.z1):not(.z2) #it:empty{display:none}
+html body:not(.z1):not(.z2) #dot{width:16px;height:16px;margin:-8px;border:2px solid rgba(255,255,255,.85);background:transparent;opacity:.9;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+html body:not(.z1):not(.z2) #pr{top:calc(50% - 52px);bottom:auto!important;font-size:13px}
+html body:not(.z1):not(.z2) #jar{top:calc(env(safe-area-inset-top,0px) + 52px)!important}
+html body:not(.z1):not(.z2) #inv{left:50%!important;right:auto!important;top:auto!important;transform:translateX(-50%)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 10px)!important;max-width:none!important;flex-direction:row;gap:4px;padding:4px;background:rgba(14,20,16,.45);border:1px solid rgba(255,255,255,.15);border-radius:14px;overflow:visible}
+html body:not(.z1):not(.z2) #inv .sl{width:44px;height:44px;border-radius:10px;font-size:0;color:#fff;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);position:relative;display:flex;align-items:center;justify-content:center}
+html body:not(.z1):not(.z2) #inv .sl b,html body:not(.z1):not(.z2) #inv .sl span{display:none}html body:not(.z1):not(.z2) #inv .sl .ico{display:flex;font-style:normal}
+html body:not(.z1):not(.z2) #inv .sl .cn{position:absolute;right:3px;bottom:1px;font:600 10px system-ui,sans-serif;font-style:normal;color:#fff;text-shadow:0 1px 2px #000}
+html body:not(.z1):not(.z2) #inv .sl.on{background:rgba(243,210,122,.32);border-color:#f3d27a}
+html body:not(.z1):not(.z2) #inv .sl.hb{display:none!important}
+html body:not(.z1):not(.z2) #inv.open{bottom:auto!important;top:50%!important;transform:translate(-50%,-50%)!important;display:grid;grid-template-columns:repeat(6,44px);padding:10px;background:rgba(14,20,16,.82);border-radius:16px}
+html body:not(.z1):not(.z2) #inv.open #sbag{background:rgba(243,210,122,.32);border-color:#f3d27a}
+#tsn{display:none;align-items:center;gap:8px;margin:0 0 12px;font-size:13px}body.t #tsn{display:flex}
+html body:not(.z1):not(.z2).t #joy{left:calc(env(safe-area-inset-left,0px) + 30px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)!important}
+html body:not(.z1):not(.z2).t .tb{width:160px!important;height:130px!important;right:calc(env(safe-area-inset-right,0px) + 12px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 70px)!important}
+html body:not(.z1):not(.z2).t .tb button,html body:not(.z1):not(.z2).t #bf2{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:50px!important;height:50px!important;font:600 9px/1 system-ui,sans-serif!important;padding:0!important;background:rgba(14,20,16,.45)!important;border:1.5px solid rgba(255,255,255,.5)!important;color:#fff!important;border-radius:50%!important}
+html body:not(.z1):not(.z2).t .tb #bf{width:70px!important;height:70px!important;right:0!important;bottom:0!important;background:rgba(200,60,50,.6)!important}
+html body:not(.z1):not(.z2).t .tb #bj{right:80px!important;bottom:0!important}html body:not(.z1):not(.z2).t .tb #ba{right:72px!important;bottom:64px!important}html body:not(.z1):not(.z2).t .tb #be{right:6px!important;bottom:76px!important;width:46px!important;height:46px!important}
+html body:not(.z1):not(.z2).t .tb #ba.hl{background:rgba(90,170,70,.75)!important}
+html body:not(.z1):not(.z2).t #bf2{width:58px!important;height:58px!important;left:calc(env(safe-area-inset-left,0px) + 40px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 200px)!important;background:rgba(200,60,50,.55)!important}
+html body:not(.z1):not(.z2).t .bico{display:block;line-height:0}html body:not(.z1):not(.z2).t #bf .bico svg{width:28px;height:28px}html body:not(.z1):not(.z2).t .blab{display:block;max-width:60px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+@media (orientation:landscape) and (max-height:500px){
+html body:not(.z1):not(.z2) #mm{width:76px;height:76px}html body:not(.z1):not(.z2) #cab{top:calc(env(safe-area-inset-top,0px) + 94px)!important}html body:not(.z1):not(.z2) #glm{top:calc(env(safe-area-inset-top,0px) + 120px)!important}html body:not(.z1):not(.z2) #worn{top:calc(env(safe-area-inset-top,0px) + 146px)!important}
+html body:not(.z1):not(.z2).t #joy{bottom:calc(env(safe-area-inset-bottom,0px) + 28px)!important}
+html body:not(.z1):not(.z2) #worn{top:calc(env(safe-area-inset-top,0px) + 10px)!important;right:calc(env(safe-area-inset-right,0px) + 94px)!important}
+html body:not(.z1):not(.z2).t .tb{bottom:calc(env(safe-area-inset-bottom,0px) + 30px)!important}
+html body:not(.z1):not(.z2).t #bf2{left:calc(env(safe-area-inset-left,0px) + 150px)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 44px)!important}
+html body:not(.z1):not(.z2) #inv{bottom:calc(env(safe-area-inset-bottom,0px) + 22px)!important}}
+@media (max-width:520px){#topc{left:calc(env(safe-area-inset-left,0px) + 10px);top:calc(env(safe-area-inset-top,0px) + 102px)}html body:not(.z1):not(.z2) #topc #clk{max-width:calc(100vw - 150px)}html body:not(.z1):not(.z2) #it{top:calc(env(safe-area-inset-top,0px) + 142px)!important}}
+@media (display-mode:fullscreen),(display-mode:standalone){html body:not(.z1):not(.z2) #inv{bottom:calc(env(safe-area-inset-bottom,0px) + 8px)!important}}
 </style>
 </head>
 <body>
@@ -453,7 +497,7 @@ addEventListener('wheel',e=>{if(run&&mode=='k')cyc(e.deltaY>0?1:-1)},{passive:tr
 document.addEventListener('pointerlockchange',()=>{if(mode=='k'&&run&&!dead&&document.pointerLockElement!=cv)E('pz').click()});
 addEventListener('mousemove',e=>{const k=.0022*msens;if(document.pointerLockElement==cv){yaw-=e.movementX*k;pitch=cl(pitch-e.movementY*k,-1.5,1.5)}else if(drag&&run&&mode=='k'){yaw-=(e.clientX-drag.x)*k*1.6;pitch=cl(pitch-(e.clientY-drag.y)*k*1.6,-1.5,1.5);drag.x=e.clientX;drag.y=e.clientY}});
 cv.addEventListener('touchstart',e=>{if(mode!='t')return;for(const t of e.changedTouches){const q={id:t.identifier,x:t.clientX,y:t.clientY};if(t.clientX<innerWidth*.45&&!js){js=q;joyStart(q)}else if(!lk)lk=q}e.preventDefault()},{passive:false});
-cv.addEventListener('touchmove',e=>{if(mode!='t')return;for(const t of e.changedTouches){if(js&&t.identifier==js.id){joyMove(t.clientX-js.x,t.clientY-js.y)}else if(lk&&t.identifier==lk.id){yaw-=(t.clientX-lk.x)*.005;pitch=cl(pitch-(t.clientY-lk.y)*.005,-1.5,1.5);lk.x=t.clientX;lk.y=t.clientY}}e.preventDefault()},{passive:false});
+cv.addEventListener('touchmove',e=>{if(mode!='t')return;for(const t of e.changedTouches){if(js&&t.identifier==js.id){joyMove(t.clientX-js.x,t.clientY-js.y)}else if(lk&&t.identifier==lk.id){const ts=.005*(window.TSENS||1);yaw-=(t.clientX-lk.x)*ts;pitch=cl(pitch-(t.clientY-lk.y)*ts,-1.5,1.5);lk.x=t.clientX;lk.y=t.clientY}}e.preventDefault()},{passive:false});
 // плаваючий джойстик з автобігом
 let JRUN=false,JAUTO=false,jdx=0,jdy=0;const JR=46;
 function joyHome(){const J=E('joy');J.style.left='';J.style.top='';J.style.bottom='';J.classList.remove('on');E('jkn').style.transform='';E('jlk').classList.remove('hot')}
@@ -461,7 +505,7 @@ let jT0=0,jIv=0,jWas=false,jMov=false;
 function joyStart(q){jWas=JAUTO;if(JAUTO){JAUTO=false;JRUN=false;mv.x=mv.y=0;E('jar').classList.remove('on')}const J=E('joy');J.style.left=(q.x-52)+'px';J.style.top=(q.y-52)+'px';J.style.bottom='auto';J.classList.add('on');jdx=jdy=0;jMov=false;
 jT0=performance.now();clearInterval(jIv);jIv=setInterval(()=>{if(!js||JAUTO||jWas||jMov){J.style.setProperty('--jp',0);return}const k=Math.min(1,(performance.now()-jT0)/2000);J.style.setProperty('--jp',Math.round(k*100));
 if(k>=1){JAUTO=true;JRUN=true;E('jar').classList.add('on');J.style.setProperty('--jp',0);rumble(120,.5,.3);msg('Автобіг увімкнено: відпустіть палець, і персонаж бігтиме вперед сам')}},50)}
-function joyMove(dx,dy){jdx=dx;jdy=dy;const d=Math.hypot(dx,dy);if(d>12)jMov=true;const d_=d,k=d>JR?JR/d:1;mv.x=dx*k/JR;mv.y=dy*k/JR;if(!jMov){mv.x=mv.y=0}JRUN=JAUTO||d>=JR*.92;E('jkn').style.transform='translate('+(dx*k)+'px,'+(dy*k)+'px)'}
+function joyMove(dx,dy){jdx=dx;jdy=dy;const d=Math.hypot(dx,dy);if(d>8)jMov=true;const d_=d,k=d>JR?JR/d:1;mv.x=dx*k/JR;mv.y=dy*k/JR;if(!jMov){mv.x=mv.y=0}JRUN=JAUTO||d>=JR*.92;E('jkn').style.transform='translate('+(dx*k)+'px,'+(dy*k)+'px)'}
 function joyEnd(){clearInterval(jIv);E('joy').style.setProperty('--jp',0);if(JAUTO){JRUN=true;mv.x=0;mv.y=-1}else{JRUN=false;mv.x=mv.y=0}joyHome()}
 const tend=e=>{for(const t of e.changedTouches){if(js&&t.identifier==js.id){js=null;joyEnd()}if(lk&&t.identifier==lk.id)lk=null}};
 cv.addEventListener('touchend',tend);cv.addEventListener('touchcancel',tend);
@@ -1331,6 +1375,49 @@ hit.n=hit.face.normal.clone().applyMatrix3(bmM3.getNormalMatrix(bmM4)).normalize
 function bHole(h,big){decal('hole',h.point.x,h.point.y,h.point.z,h.n,(big?.16:.1)*(.85+Math.random()*.3))}
 // старі сліди зникають через 3 хвилини
 function marksStep(){const now=performance.now();while(BMK.length&&now-BMK[0].t>180000)scene.remove(BMK.shift().m)}
+//@@Оновлюємо інтерфейс
+// ===== Новий інтерфейс: іконки, хотбар із рюкзаком, приціл, допомога в прицілюванні =====
+{
+const SV=(p,f)=>`<svg viewBox='0 0 24 24' width='22' height='22' fill='${f||'none'}' stroke='currentColor' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='${p}'/></svg>`;
+const ICO=['M2 14h13l2-2h5v3h-4l-2 2H9l-2 4H4l1-4H2z','M6 21L17 6M14 3l6 3-2 5-5-3z','M8 13V6a1.5 1.5 0 013 0v5V4a1.5 1.5 0 013 0v7V5a1.5 1.5 0 013 0v8c0 4-2 8-7 8-3 0-5-2-6-4l-2-4a1.5 1.5 0 012.5-1.5L8 13','M12 3c3 4 6 6 6 11a6 6 0 01-12 0c0-3 2-5 3-7 0 3 1 4 3 4 0-3-1-5 0-8z',
+'M3 9h14v3h4v2h-7l-1 2h-3l-1 4H6l1-5H3z','M3 8h13a3 3 0 010 6H3zM16 8a3 3 0 010 6M5 14h13a3 3 0 010 6H5zM18 14a3 3 0 010 6','M14 3a6 6 0 00-5 9l-4 4a2 2 0 102 2l1 1a2 2 0 102-2l4-4a6 6 0 000-10z','M14 3a6 6 0 00-5 9l-4 4a2 2 0 102 2l1 1a2 2 0 102-2l4-4a6 6 0 000-10zM11 7l4 4',
+'M5 21V7l2-3 2 3v14M11 21V7l2-3 2 3v14M17 21V7l2-3 2 3v14M3 11h18M3 17h18','M3 20l3-12 3 12M9 20l3-14 3 14M15 20l3-12 3 12','M4 3h16v18H4zM4 9h16M4 15h16','M3 9h18v3H3zM5 12v8M19 12v8M8 9V6h8v3',
+'M9 3h6M8 6h8l1 12H7zM12 9v6M7 21h10','M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z','M4 20L16 8M16 8l5-5-1 6-3 1z','M6 21L16 8M3 8c5-5 12-5 17 1-6-3-11-3-17-1z','M4 20l5-5M9 15l10-11c1 4-2 9-6 11z','M8 3h8l4 4-2 3-2-1v12H8V9L6 10 4 7z'];
+const BAG='M6 8h12l1 13H5zM9 8V6a3 3 0 016 0v2M9 13h6';
+// іконки в комірках
+for(let k=0;k<18;k++){const el=E('s'+(k+1));el.setAttribute('aria-label',el.textContent.replace(/^[^A-Za-zА-Яа-яІіЇїЄє’]+/,'').trim());el.insertAdjacentHTML('afterbegin',`<i class='ico'>${SV(ICO[k],k==6||k==7?'rgba(255,255,255,.18)':'')}</i><em class='cn'></em>`)}
+const inv=E('inv');inv.insertAdjacentHTML('beforeend',`<button id='sbag' class='sl' aria-label='Рюкзак'><i class='ico'>${SV(BAG)}</i><em class='cn'></em></button>`);
+const CNT=()=>[ammo===undefined?'':'∞',0,0,0,hasRev?ammo:0,wood,raw,cooked,fenceN,spikeN,shelfN,wbN,lantN,armorN,spearN,pickN,knifeN,furN];
+let MRU=[0,1,2,3],bagOpen=false;
+window.hotbar=function(){const c=CNT();const av=[];for(let k=0;k<18;k++){const el=E('s'+(k+1));const ok=el.style.display!='none';if(ok)av.push(k);const n=c[k];el.querySelector('.cn').textContent=k==0?'∞':k==4?String(ammo):(n>1?n:'')}
+const show=new Set([want,...MRU].filter(k=>av.includes(k)).slice(0,5));for(const k of[0,1,2,3])if(show.size<5&&av.includes(k))show.add(k);
+for(let k=0;k<18;k++)E('s'+(k+1)).classList.toggle('hb',!bagOpen&&!show.has(k));E('sbag').querySelector('.cn').textContent=av.length>show.size?'+'+(av.length-show.size):'';inv.classList.toggle('open',bagOpen)};
+const s0=sel;sel=function(n){s0(n);if(avail(n)){MRU=[n,...MRU.filter(k=>k!==n)].slice(0,8)}if(bagOpen){bagOpen=false}hotbar()};
+const i0=invStep;invStep=function(){i0();hotbar()};
+E('sbag').onclick=e=>{e.stopPropagation();bagOpen=!bagOpen;hotbar()};
+addEventListener('keydown',e=>{if(e.code=='Escape'&&bagOpen){bagOpen=false;hotbar()}});
+// панель стану з іконками
+const HI=['M12 21C5 15 3 12 3 8.5A4.5 4.5 0 0112 6a4.5 4.5 0 019 2.5C21 12 19 15 12 21z','M14 3a6 6 0 00-5 9l-4 4a2 2 0 102 2l1 1a2 2 0 102-2l4-4a6 6 0 000-10z','M12 3c4 5 7 8 7 12a7 7 0 01-14 0c0-4 3-7 7-12z','M13 2L4 14h7l-1 8 9-12h-7z','M12 2v20M4 6l16 12M20 6L4 18'];
+E('hud').querySelectorAll(':scope>div').forEach((d,i)=>{const sp=d.querySelector('span');if(sp){sp.setAttribute('title',sp.textContent);sp.innerHTML=SV(HI[i]||HI[0])}});
+// час і пауза — однією плашкою
+const tc=document.createElement('div');tc.id='topc';document.body.appendChild(tc);tc.appendChild(E('clk'));tc.appendChild(E('pz'));
+// приціл
+E('dot').innerHTML='';
+// іконки на кнопках дій
+for(const[id,p]of[['bf','M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 110 8 4 4 0 010-8z'],['bf2','M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 110 8 4 4 0 010-8z'],['bj','M12 4l7 8h-4v8H9v-8H5z'],['ba','M8 13V6a1.5 1.5 0 013 0v5V4a1.5 1.5 0 013 0v7V5a1.5 1.5 0 013 0v8c0 4-2 8-7 8-3 0-5-2-6-4l-2-4a1.5 1.5 0 012.5-1.5L8 13'],['be','M14 3a6 6 0 00-5 9l-4 4a2 2 0 102 2l1 1a2 2 0 102-2l4-4a6 6 0 000-10z']]){const b=E(id);if(!b)continue;const ic=document.createElement('i');ic.className='bico';ic.innerHTML=SV(p);const lab=document.createElement('span');lab.className='blab';
+lab.textContent=b.textContent;b.textContent='';b.appendChild(ic);b.appendChild(lab);
+Object.defineProperty(b,'textContent',{get(){return lab.textContent},set(v){lab.textContent=v},configurable:true})}
+// допомога в прицілюванні на телефоні: постріл «підтягує» приціл до звіра біля центру
+const a0=attack;attack=function(){if(mode=='t'&&run&&(cur==0||cur==4)){const fx=-Math.sin(yaw)*Math.cos(pitch),fy=Math.sin(pitch),fz=-Math.cos(yaw)*Math.cos(pitch),ex=cam.position.x,ey=cam.position.y,ez=cam.position.z;let best=null,bd=Math.cos(.13);
+for(const a of ans){if(!a.alive||!a.mesh.visible)continue;const S=SPC[a.s],tx=a.x-ex,ty=H(a.x,a.z)+S.h*.55-ey,tz=a.z-ez,d=Math.hypot(tx,ty,tz);if(d>(cur==4?110:55)||d<1)continue;const c=(tx*fx+ty*fy+tz*fz)/d;if(c>bd){bd=c;best=[tx,ty,tz,d]}}
+if(best){yaw=Math.atan2(-best[0],-best[2]);pitch=Math.asin(best[1]/best[3]);cam.rotation.set(pitch,yaw,0);cam.updateMatrixWorld()}}a0()};
+// чутливість огляду пальцем
+window.TSENS=+(localStorage.getItem('pcs-tsens')||1)||1;
+E('sn').insertAdjacentHTML('afterend',`<label id='tsn'>Чутливість огляду<input id='tsi' type='range' min='0.4' max='2.5' step='0.1' value='${TSENS}'><span id='tsv'>${TSENS.toFixed(1)}</span></label>`);
+E('tsi').oninput=e=>{TSENS=+e.target.value;E('tsv').textContent=TSENS.toFixed(1);try{localStorage.setItem('pcs-tsens',TSENS)}catch(_){}};
+hotbar();
+}
+
 //@@Малюємо мапу
 // ===== Міні-карта =====
 const MMS=300,MMW=1200,mmT=document.createElement('canvas');mmT.width=MMS;mmT.height=MMS*2;
