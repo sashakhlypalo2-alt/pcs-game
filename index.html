@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel='manifest' href='manifest.webmanifest'><meta name='apple-mobile-web-app-capable' content='yes'><meta name='mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'><meta name='apple-mobile-web-app-title' content='PCS'><link rel='apple-touch-icon' href='icon-180.png'><meta name='theme-color' content='#254a2c'><title>PCS — Play, Craft, SURVIVE…</title>
+<link rel='manifest' href='manifest.webmanifest'><meta name='apple-mobile-web-app-capable' content='yes'><meta name='mobile-web-app-capable' content='yes'><meta name='apple-mobile-web-app-status-bar-style' content='black-translucent'><meta name='apple-mobile-web-app-title' content='WildSurvival'><link rel='apple-touch-icon' href='icon-180.png'><meta name='theme-color' content='#254a2c'><title>WildSurvival</title>
 <style>
 :root{--bg:#dfe8e2;--fg:#14211a;--pn:rgba(255,255,255,.62);--tr:rgba(0,0,0,.18);--ac:#3f8f3a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b110d;--fg:#eaf2ec;--pn:rgba(10,16,12,.6);--tr:rgba(255,255,255,.16);--ac:#8fdc6f}}
@@ -199,14 +199,14 @@ html body:not(.z1):not(.z2) #inv{bottom:calc(env(safe-area-inset-bottom,0px) + 2
 <button id='cp' style='width:100%;margin-top:8px'>Забрати верстат із собою</button><button id='cx'>Закрити</button></div></div>
 <div id='trade' class='pnl'><div><h2>Торговець</h2><p id='tw'></p><div id='tl'></div><p id='th'></p><button id='tx' class='sec'>Закрити</button></div></div>
 <div id='store' class='pnl'><div><h2>Полиця</h2><p id='sw'></p><div id='sl'></div><button id='sp' class='sec'>Забрати порожню полицю</button><button id='sx' class='sec'>Закрити</button></div></div>
-<div id="ov"><div><div style='font:800 15px/1 system-ui,sans-serif;letter-spacing:.3em;color:var(--ac);margin:0 0 6px'>PCS</div><h1>Play, Craft, SURVIVE…</h1>
+<div id="ov"><div><div style='font:800 15px/1 system-ui,sans-serif;letter-spacing:.18em;color:var(--ac);margin:0 0 6px'>Природа · Лід · Виживання</div><h1>WildSurvival</h1>
 <p id="ot">Полюйте, будуйте, крафтіть і виживайте.</p>
 <p id='mk'></p><p id='mh'></p><label id='sn'>Чутливість миші<input id='si' type='range' min='0.3' max='3' step='0.1' value='1'><span id='sv'>1.0</span></label>
 <button id="go">Почати</button><button id='fsb' class='sec'>На весь екран</button><p id='fsh' style='display:none;font-size:13px;margin:8px 0 0'></p><button id='tomenu' class='sec'>Вийти в меню світів</button></div></div>
-<div id='load'><div><div style='font:800 15px/1 system-ui,sans-serif;letter-spacing:.3em;color:var(--ac);margin:0 0 6px'>PCS</div><h1>Play, Craft, SURVIVE…</h1>
+<div id='load'><div><div style='font:800 15px/1 system-ui,sans-serif;letter-spacing:.18em;color:var(--ac);margin:0 0 6px'>Природа · Лід · Виживання</div><h1>WildSurvival</h1>
 <p id='lw'></p><div id='lbar'><i id='lfill'></i></div><div id='lrow'><span id='lst'>Готуємося…</span><b id='lpc'>0%</b></div>
 <div id='ltip'><span>Підказка</span><p id='ltt'></p></div></div></div>
-<div id='menu'><div><div style='font:800 15px/1 system-ui,sans-serif;letter-spacing:.3em;color:var(--ac);margin:0 0 6px'>PCS</div><h1>Play, Craft, SURVIVE…</h1>
+<div id='menu'><div><div style='font:800 15px/1 system-ui,sans-serif;letter-spacing:.18em;color:var(--ac);margin:0 0 6px'>Природа · Лід · Виживання</div><h1>WildSurvival</h1>
 <p class='mh'>Кожен світ має власну карту, і гра зберігається автоматично.</p>
 <div class='nw'><input id='wn' maxlength='28' placeholder='Назва нового світу'><button id='wc'>Створити світ</button></div>
 <p id='mps' style='font-size:12px;opacity:.75;margin:4px 0 8px'>Щоб пограти разом: відкрийте свій світ і надішліть другові код з екрана паузи. Або введіть код друга нижче.</p><div id='jc'><h3>Грати з друзями</h3><div class='nw'><input id='nk' maxlength='20' placeholder='Ваше ім’я в грі'></div><div class='nw' style='margin-top:8px'><input id='jcode' maxlength='10' placeholder='Код світу друга' autocapitalize='characters' autocomplete='off'><button id='jgo'>Приєднатися</button></div></div><div id='fr' style='display:none'><h3>Друзі зараз у грі</h3><div id='fl'></div></div><h3 id='wlh'>Збережені світи</h3><div id='wl'></div><p id='wst' class='mh'></p></div></div>
