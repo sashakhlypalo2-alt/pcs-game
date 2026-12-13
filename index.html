@@ -524,7 +524,7 @@ if(typeof nearTr=='function'&&nearTr())return{k:'tr'};const li=lootT(ex,ey,ez);i
 return(p.y<WL||H(ax,az)<WL-.05)?{k:'w'}:null}
 function act(){if(!run||dead)return;const t=tgt();if(!t)return;if(t.k=='tr'){openTrade();return}if(t.k=='au'){takeGold(t.m);return}if(t.k=='i'){take(t.L);return}if(t.k=='wb'){openCraft(t.c);return}if(t.k=='mt'){takeMetal(t.m);return}if(t.k=='cr'){lootCarc(t.c);return}if(t.k=='pk'){pickStr(t.S);return}if(t.k=='sh'){openStore(t.c);return}if(t.k=='fw'){takePiece(t.w);return}if(t.k=='d'){takeDrop(t.d);return}if(t.k=='m'){takeMeat(t.f,t.m);return}
 if(t.k=='f'){t.f.ok=0;t.f.t=0;eaten.set(t.f.key,U.uT.value);fput(t.f);hu=cl(hu+22,0,100);tq=cl(tq+4,0,100);msg('Ви з’їли яблуко')}else{tq=cl(tq+30,0,100);msg('Ви напилися води')}}
-function die(){dead=true;run=false;document.exitPointerLock&&document.exitPointerLock();E('ot').textContent=window.MPKB?'Вас переміг гравець '+MPKB+'. Спробуйте ще раз — і будьте обережні!':frozeK?'Ви замерзли. У льодовику гріться біля багаття, ховайтеся від вітру й носіть хутряну шубу.':killer&&hurtA>.3?'Вас загриз хижак ('+killer.toLowerCase()+'). Вночі ховайтеся в хатинці або за забором.':'Ви загинули: організм не витримав. У реальному світі так і буває.';E('go').textContent='Спробувати ще';E('ov').style.display='flex'}
+function die(){dead=true;run=false;document.exitPointerLock&&document.exitPointerLock();E('ot').textContent=window.MPKB?'Вас переміг гравець '+MPKB+'. Спробуйте ще раз — і будьте обережні!':frozeK?'Ви замерзли. У льодовику гріться біля багаття, ховайтеся від вітру й носіть хутряну шубу.':killer&&hurtA>.3?'Вас загриз хижак ('+killer.toLowerCase()+'). Увечері ховайтеся в хатинці або за забором.':'Ви загинули: організм не витримав. У реальному світі так і буває.';E('go').textContent='Спробувати ще';E('ov').style.display='flex'}
 function step(dt){
 const fx=-Math.sin(yaw),fz=-Math.cos(yaw);
 let ix=(keys.KeyD?1:0)-(keys.KeyA?1:0)+mv.x,iz=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-mv.y;
@@ -1174,8 +1174,8 @@ function updSleeve(){SL.color.copy(furOn?new T.Color(0x6b4a2e):armorOn?new T.Col
 function setFur(on){furOn=on;document.body.classList.toggle('furd',on);updSleeve()}
 function wearFur(){if(furN<1)return;if(furOn){msg('Шуба вже на вас. Щоб зняти — натисніть на значок шуби праворуч');return}furN--;setFur(true);invStep();msg('Ви вдягнули хутряну шубу: у холоді мерзнете втричі повільніше')}
 E('fur').onclick=e=>{e.stopPropagation();if(!furOn)return;setFur(false);furN++;invStep();msg('Шубу знято — вона в інвентарі (слот U)')};E('fur').addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
-const isNight=()=>tod>=20.5||tod<5,inCabin=(x,z)=>CAB.some(c=>{const[lx,lz]=toL(c,x,z);return Math.abs(lx)<2.4&&lz>-1.9&&lz<1.9});
-function nightStep(dt){const n=isNight();if(n&&!wasN){pt='Настала ніч: виходять хижаки! Сховайтеся в хатинці або збудуйте огорожу';mt=5}if(!n&&wasN){pt='Світає — хижаки відступають';mt=4}wasN=n;
+const isNight=()=>tod>=16||tod<5,inCabin=(x,z)=>CAB.some(c=>{const[lx,lz]=toL(c,x,z);return Math.abs(lx)<2.4&&lz>-1.9&&lz<1.9});
+function nightStep(dt){const n=isNight();if(n&&!wasN){pt='Вечоріє: виходять хижаки! Сховайтеся в хатинці або збудуйте огорожу';mt=5}if(!n&&wasN){pt='Світає — хижаки відступають';mt=4}wasN=n;
 if((spT-=dt)>0)return;const C0=window.MPR?MPR():p,b=bi(C0.x,C0.z),ice=b==6;spT=ice?7:n?9:20;const act2=ans.filter(a=>a.hostile&&a.active&&(n||a.wolf)).length;if(act2>=(ice?4:n?3:2))return;
 const cand=ans.filter(a=>a.hostile&&!a.active&&a.cool<=0&&a.bs.includes(b)&&(n||a.wolf));if(!cand.length)return;const a=pick(cand);if(!ice&&!n&&rnd()<.4){spT=12;return}if(ice){if(rnd()<.5){pt='Обережно: поруч '+SPC[a.s].n.toLowerCase()+'!';mt=3}}else if(!n){pt='Неподалік виють вовки…';mt=3}
 for(let k=0;k<30;k++){const an=rnd()*6.283,r=45+rnd()*25,x=C0.x+Math.sin(an)*r,z=C0.z+Math.cos(an)*r;if(Math.abs(x)>580||z>580||z<-1780)continue;const y=H(x,z);if(y<.3||nearCab(x,z,1)||STR.some(S=>inStr(S,x,z,1)))continue;
@@ -1222,7 +1222,7 @@ const s='Дрова '+wood+(gold?'   Золото '+gold:'')+(metal?'   Мета
 // Цикл
 let lt=performance.now();env();regrass(0,0);regrassFar(0,0);regenV(0,0);
 function frame(now){requestAnimationFrame(frame);const dt=cl((now-lt)/1000,0,.05);lt=now;U.uT.value=now/1000;
-gp(dt);if(run){step(dt);world(dt);trStep(dt);goldStep();marksStep();{const o=tod;tod=(tod+dt/15)%24;if(tod<o)dayN++}mt-=dt;for(const f of fr)if(!f.ok&&(f.t+=dt)>150){f.ok=1;fput(f)}}
+gp(dt);if(run){step(dt);world(dt);trStep(dt);goldStep();marksStep();{tod=tod+dt/15;if(tod>=18||tod<6.5){if(tod>=18){dayN++;pt='Новий день '+dayN;mt=2.5}tod=7}}mt-=dt;for(const f of fr)if(!f.ok&&(f.t+=dt)>150){f.ok=1;fput(f)}}
 env();iceFx(dt);
 const mg=Math.hypot(p.vx,p.vz);
 cam.position.set(p.x,p.y+1.7+(gr?Math.sin(bob*2)*.04*cl(mg/3,0,1):0)+(p.y<WL-1?Math.sin(now/700)*.05+Math.sin(bob*1.6)*.07*cl(mg/3,0,1):0),p.z);cam.rotation.set(pitch,yaw,0);
@@ -1720,7 +1720,7 @@ let st=lget('pcs-w-'+w.id);if(cloud=='on'){try{const d=await cGet('w_'+w.id);if(
 window.PCS_STATE=st||null;$('menu').style.display='none';window.PCS_SEED=w.seed;window.PCS_GUEST=!!w.guest;window.PCS_WN=w.orig||w.name;window.PCS_WORLD=(storeOK||cloud=='on')?w.id:null;window.PCS_NAME=w.name;
 runStages($('gsrc').textContent,w.name)}
 // екран завантаження: світ будується частинами, між ними оновлюється смужка
-const TIPS=['Натисніть стрибок ще раз у повітрі — буде подвійний стрибок: так легше перескочити через забор чи вибратися на скелю.','На телефоні затисніть джойстик на 1 секунду, не рухаючи пальцем, — увімкнеться автобіг. Зупинитися — коротко торкніться джойстика.','Золоті самородки дрібні, але виблискують. Шукайте іскорки в траві й на снігу: за золото торговець продає патрони, їжу, інструменти й навіть револьвер.','Торговець щодня стоїть на новому місці: шукайте на мапі жовтий значок із циліндром. Він міняє шкури, ікла, бивні й обсидіан на патрони, метал, ліхтарі й навіть револьвер.','Удень полюйте, а вночі ховайтеся в хатинці: з 20:30 виходять вовки, ведмеді й барси.','Сире м’ясо отруює. Покладіть його на рожен над палаючим багаттям і заберіть, коли потемніє.',
+const TIPS=['Натисніть стрибок ще раз у повітрі — буде подвійний стрибок: так легше перескочити через забор чи вибратися на скелю.','На телефоні затисніть джойстик на 1 секунду, не рухаючи пальцем, — увімкнеться автобіг. Зупинитися — коротко торкніться джойстика.','Золоті самородки дрібні, але виблискують. Шукайте іскорки в траві й на снігу: за золото торговець продає патрони, їжу, інструменти й навіть револьвер.','Торговець щодня стоїть на новому місці: шукайте на мапі жовтий значок із циліндром. Він міняє шкури, ікла, бивні й обсидіан на патрони, метал, ліхтарі й навіть револьвер.','Удень полюйте, а ввечері ховайтеся в хатинці: з 16:00 виходять вовки, ведмеді й барси. Ночі немає — о 18:00 одразу настає ранок нового дня.','Сире м’ясо отруює. Покладіть його на рожен над палаючим багаттям і заберіть, коли потемніє.',
 'Зрубане дерево лишає колоду. Порубайте її сокирою на поліна і підберіть дрова.','Щоб розпалити багаття, візьміть дрова в руки, натисніть «Розкласти», а потім підпаліть запальничкою.',
 'У кожній хатинці стоїть верстат. Його можна забрати з собою і поставити будь-де.','Забор між деревами в густому гаю зупиняє хижаків. Через шипи ви можете перелізти, а звірі — ні.',
 'Полиця зберігає будь-які речі, щоб звільнити інвентар. Ставте її в хатинці: надворі хижаки можуть її зламати.','Метал лежить по всій карті великими шматками. З 2 металу верстат зробить ліхтар.',
