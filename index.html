@@ -471,9 +471,9 @@ let swim=false,wasSw=false;const p={x:0,y:0,z:0,vx:0,vy:0,vz:0};let hp=100,hu=10
 const msg=s=>{pt=s;mt=1.6};
 function tgt(){const ex=p.x,ey=p.y+1.6,ez=p.z;let bd=2.8,bf=null;
 for(const f of fr)if(f.ok){const d=Math.hypot(f.x-ex,f.y-ey,f.z-ez);if(d<bd){bd=d;bf=f}}
-if(typeof nearTr=='function'&&nearTr())return{k:'tr'};const li=lootT(ex,ey,ez);if(li)return{k:'i',L:li};const wb=nearWB();if(wb)return{k:'wb',c:wb};const mtl=nearMetal();if(mtl)return{k:'mt',m:mtl};const au=typeof nearGold=='function'&&nearGold();if(au)return{k:'au',m:au};if(cur==2){const pk=nearPick();if(pk)return{k:'pk',S:pk}}const shf=nearSt('h');if(shf)return{k:'sh',c:shf};const pw=nearPiece();if(pw)return{k:'fw',w:pw};const dr=nearDrop();if(dr)return{k:'d',d:dr};const cc=nearCarc();if(cc)return{k:'cr',c:cc};const mf=doneMeat();if(mf)return{k:'m',f:mf[0],m:mf[1]};if(bf)return{k:'f',f:bf};const ax=p.x-Math.sin(yaw)*1.6,az=p.z-Math.cos(yaw)*1.6;
+if(typeof nearTr=='function'&&nearTr())return{k:'tr'};if(typeof nearFs=='function'&&nearFs())return{k:'fs'};const li=lootT(ex,ey,ez);if(li)return{k:'i',L:li};const wb=nearWB();if(wb)return{k:'wb',c:wb};const mtl=nearMetal();if(mtl)return{k:'mt',m:mtl};const au=typeof nearGold=='function'&&nearGold();if(au)return{k:'au',m:au};if(cur==2){const pk=nearPick();if(pk)return{k:'pk',S:pk}}const shf=nearSt('h');if(shf)return{k:'sh',c:shf};const pw=nearPiece();if(pw)return{k:'fw',w:pw};const dr=nearDrop();if(dr)return{k:'d',d:dr};const cc=nearCarc();if(cc)return{k:'cr',c:cc};const mf=doneMeat();if(mf)return{k:'m',f:mf[0],m:mf[1]};if(bf)return{k:'f',f:bf};const ax=p.x-Math.sin(yaw)*1.6,az=p.z-Math.cos(yaw)*1.6;
 return(p.y<WL||H(ax,az)<WL-.05)?{k:'w'}:null}
-function act(){if(!run||dead)return;const t=tgt();if(!t)return;if(t.k=='tr'){openTrade();return}if(t.k=='au'){takeGold(t.m);return}if(t.k=='i'){take(t.L);return}if(t.k=='wb'){openCraft(t.c);return}if(t.k=='mt'){takeMetal(t.m);return}if(t.k=='cr'){lootCarc(t.c);return}if(t.k=='pk'){pickStr(t.S);return}if(t.k=='sh'){openStore(t.c);return}if(t.k=='fw'){takePiece(t.w);return}if(t.k=='d'){takeDrop(t.d);return}if(t.k=='m'){takeMeat(t.f,t.m);return}
+function act(){if(!run||dead)return;const t=tgt();if(!t)return;if(t.k=='tr'){openTrade();return}if(t.k=='fs'){fsTalk();return}if(t.k=='au'){takeGold(t.m);return}if(t.k=='i'){take(t.L);return}if(t.k=='wb'){openCraft(t.c);return}if(t.k=='mt'){takeMetal(t.m);return}if(t.k=='cr'){lootCarc(t.c);return}if(t.k=='pk'){pickStr(t.S);return}if(t.k=='sh'){openStore(t.c);return}if(t.k=='fw'){takePiece(t.w);return}if(t.k=='d'){takeDrop(t.d);return}if(t.k=='m'){takeMeat(t.f,t.m);return}
 if(t.k=='f'){t.f.ok=0;t.f.t=0;eaten.set(t.f.key,U.uT.value);fput(t.f);hu=cl(hu+22,0,100);tq=cl(tq+4,0,100);msg('Ви з’їли яблуко')}else{tq=cl(tq+30,0,100);msg('Ви напилися води')}}
 function die(){dead=true;run=false;document.exitPointerLock&&document.exitPointerLock();E('ot').textContent=window.MPKB?'Вас переміг гравець '+MPKB+'. Спробуйте ще раз — і будьте обережні!':frozeK?'Ви замерзли. У льодовику гріться біля багаття, ховайтеся від вітру й носіть хутряну шубу.':killer&&hurtA>.3?'Вас загриз хижак ('+killer.toLowerCase()+'). Вночі ховайтеся в хатинці або за забором.':'Ви загинули: організм не витримав. У реальному світі так і буває.';E('go').textContent='Спробувати ще';E('ov').style.display='flex'}
 function step(dt){
@@ -1164,7 +1164,7 @@ const s='Дрова '+wood+(gold?'   Золото '+gold:'')+(metal?'   Мета
 // Цикл
 let lt=performance.now();env();regrass(0,0);regrassFar(0,0);regenV(0,0);
 function frame(now){requestAnimationFrame(frame);const dt=cl((now-lt)/1000,0,.05);lt=now;U.uT.value=now/1000;
-gp(dt);if(run){step(dt);world(dt);trStep(dt);goldStep();marksStep();{const o=tod;tod=(tod+dt/15)%24;if(tod<o)dayN++}mt-=dt;for(const f of fr)if(!f.ok&&(f.t+=dt)>150){f.ok=1;fput(f)}}
+gp(dt);if(run){step(dt);world(dt);trStep(dt);typeof fsStep=='function'&&fsStep(dt);goldStep();marksStep();{const o=tod;tod=(tod+dt/15)%24;if(tod<o)dayN++}mt-=dt;for(const f of fr)if(!f.ok&&(f.t+=dt)>150){f.ok=1;fput(f)}}
 env();iceFx(dt);
 const mg=Math.hypot(p.vx,p.vz);
 cam.position.set(p.x,p.y+1.7+(gr?Math.sin(bob*2)*.04*cl(mg/3,0,1):0)+(p.y<WL-1?Math.sin(now/700)*.05+Math.sin(bob*1.6)*.07*cl(mg/3,0,1):0),p.z);cam.rotation.set(pitch,yaw,0);
@@ -1175,7 +1175,7 @@ if(Math.hypot(p.x-vcen.x,p.z-vcen.z)>35&&!falls.length)regenV(p.x,p.z);
 WT[1].offset.set(now*1.5e-5,now*9e-6);
 E('bh').style.width=hp+'%';E('bu').style.width=hu+'%';E('bw').style.width=tq+'%';E('bs').style.width=st+'%';E('bh').classList.toggle('lo',hp<25);E('bu').classList.toggle('lo',hu<20);E('bw').classList.toggle('lo',tq<20);
 E('clk').textContent='День '+dayN+' · '+String(Math.floor(tod)).padStart(2,'0')+':'+String(Math.floor(tod%1*60)).padStart(2,'0')+' · '+BN[bi(p.x,p.z)];
-const t=run?tgt():null,s=mt>0?pt:t?(t.k=='tr'?'Торговець — поторгувати':t.k=='au'?'Підібрати золото':t.k=='i'?'Взяти: '+LN[t.L.ty]:t.k=='wb'?'Верстат — відкрити':t.k=='mt'?'Підібрати метал':t.k=='pk'?'Забрати '+PKN[t.S.t]:t.k=='sh'?'Полиця — відкрити':t.k=='fw'?'Підібрати дрова':t.k=='d'?'Підібрати сире м’ясо':t.k=='cr'?(t.c.meat>0?'Взяти м’ясо':t.c.part>0?'Взяти '+PARTN[SPC[t.c.s].part.k]:'Взяти шкуру')+' ('+SPC[t.c.s].n.toLowerCase()+')':t.k=='m'?'Забрати смажене м’ясо':t.k=='f'?'Зірвати яблуко':'Напитися води')+(mode=='p'?' — □':mode=='k'?' — E':''):hint();if(E('pr').textContent!=s)E('pr').textContent=s;E('ba').classList.toggle('hl',!!t);updBtns(t);
+const t=run?tgt():null,s=mt>0?pt:t?(t.k=='tr'?'Торговець — поторгувати':t.k=='fs'?'Рибалка — поговорити':t.k=='au'?'Підібрати золото':t.k=='i'?'Взяти: '+LN[t.L.ty]:t.k=='wb'?'Верстат — відкрити':t.k=='mt'?'Підібрати метал':t.k=='pk'?'Забрати '+PKN[t.S.t]:t.k=='sh'?'Полиця — відкрити':t.k=='fw'?'Підібрати дрова':t.k=='d'?'Підібрати сире м’ясо':t.k=='cr'?(t.c.meat>0?'Взяти м’ясо':t.c.part>0?'Взяти '+PARTN[SPC[t.c.s].part.k]:'Взяти шкуру')+' ('+SPC[t.c.s].n.toLowerCase()+')':t.k=='m'?'Забрати смажене м’ясо':t.k=='f'?'Зірвати яблуко':'Напитися води')+(mode=='p'?' — □':mode=='k'?' — E':''):hint();if(E('pr').textContent!=s)E('pr').textContent=s;E('ba').classList.toggle('hl',!!t);updBtns(t);
 vlight();vm(dt,mg);pf(dt);R.clear();R.render(scene,cam);R.clearDepth();R.render(vs,vc)}
 window.PCS_GO=()=>requestAnimationFrame(frame);
 
@@ -1319,6 +1319,50 @@ hit.n=hit.face.normal.clone().applyMatrix3(bmM3.getNormalMatrix(bmM4)).normalize
 function bHole(h,big){decal('hole',h.point.x,h.point.y,h.point.z,h.n,(big?.16:.1)*(.85+Math.random()*.3))}
 // старі сліди зникають через 3 хвилини
 function marksStep(){const now=performance.now();while(BMK.length&&now-BMK[0].t>180000)scene.remove(BMK.shift().m)}
+//@@Кличемо рибалку
+// ===== Рибалка біля озера: кутастий низькополігональний житель світу =====
+const FSH={g:null,x:0,z:0,y:0,h:0,ok:false,t:0,pull:0,say:0,arms:[],head:null,rod:null,line:null,bob:null,bx:0,bz:0};
+const fM=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.85,flatShading:true},o));
+(function mkFisher(){const gr=mulberry((WSEED*31)^0x51f);let best=null;
+for(let n=0;n<6000&&!best;n++){const a=gr()*6.283,r=35+gr()*260,x=Math.sin(a)*r,z=Math.cos(a)*r;if(Math.abs(x)>560||z>560||z<-560)continue;const h=H(x,z);if(h<WL+.25||h>WL+1.4||nearCab(x,z,4)||glac(x,z)>.05)continue;
+for(let k=0;k<12;k++){const b=k/12*6.283,wx=x+Math.sin(b)*5,wz=z+Math.cos(b)*5;if(H(wx,wz)<WL-.6&&H(x-Math.sin(b)*2,z-Math.cos(b)*2)>WL+.2){best={x,z,h:b};break}}}
+if(!best)return;FSH.ok=true;FSH.x=best.x;FSH.z=best.z;FSH.h=best.h;FSH.y=H(best.x,best.z);
+const R=new T.Group();scene.add(R);FSH.g=R;const skin=fM(0xc9906a),coat=fM(0xe8b21e),coatD=fM(0xb98a12),pant=fM(0x4a3a2a),boot=fM(0x2f4a2a),cap=fM(0x2e6b4f),capD=fM(0x245640),hair=fM(0xb9b3a8),dark=fM(0x1a1a1a),wood=fM(0x6b4a2a),eyeW=fM(0xf2efe6);
+const add=(g,m,par,x,y,z,sx=1,sy=1,sz=1,rx=0,ry=0,rz=0)=>{const o2=new T.Mesh(g,m);o2.position.set(x,y,z);o2.scale.set(sx,sy,sz);o2.rotation.set(rx,ry,rz);o2.castShadow=true;par.add(o2);return o2};
+// ноги в гумових чоботях
+for(const sd of[-1,1]){add(new T.CylinderGeometry(.09,.08,.5,6),pant,R,sd*.12,.72,0);add(new T.CylinderGeometry(.1,.11,.42,6),boot,R,sd*.12,.24,0);add(new T.BoxGeometry(.2,.1,.3),boot,R,sd*.12,.05,.05)}
+const B=new T.Group();R.add(B);
+// дощовик: широкий, з капюшоном за спиною і гудзиками
+add(new T.CylinderGeometry(.27,.33,.78,7),coat,B,0,1.3,0);add(new T.CylinderGeometry(.33,.35,.12,7),coatD,B,0,.92,0);
+for(let i=0;i<3;i++)add(new T.DodecahedronGeometry(.03,0),dark,B,0,1.52-i*.18,.29);
+add(new T.DodecahedronGeometry(.2,0),coatD,B,0,1.62,-.2,1.2,.7,.8);
+// дві руки: ліва вільна, права тримає вудку
+const arms=[];for(const sd of[-1,1]){const A=new T.Group();A.position.set(sd*.33,1.6,0);B.add(A);add(new T.CylinderGeometry(.08,.09,.36,6),coat,A,0,-.18,0);
+const F=new T.Group();F.position.set(0,-.36,0);A.add(F);add(new T.CylinderGeometry(.07,.08,.32,6),coat,F,0,-.16,0);add(new T.DodecahedronGeometry(.075,0),skin,F,0,-.36,.01,1,1.15,.9);arms.push({A,F})}FSH.arms=arms;
+// голова: кругла, великий ніс, кущисті брови і вуса, плетена шапка з помпоном
+const Hd=new T.Group();Hd.position.set(0,1.88,0);Hd.scale.setScalar(1.22);B.add(Hd);FSH.head=Hd;add(new T.CylinderGeometry(.09,.1,.12,6),skin,Hd,0,-.1,0);
+add(new T.IcosahedronGeometry(.2,1),skin,Hd,0,.08,0,1,1.05,.95);add(new T.IcosahedronGeometry(.07,0),fM(0xd98a6a),Hd,0,.06,.2,1,.9,1.1);
+for(const sd of[-1,1]){add(new T.IcosahedronGeometry(.042,1),eyeW,Hd,sd*.075,.13,.165);add(new T.IcosahedronGeometry(.022,0),dark,Hd,sd*.075,.13,.2);add(new T.BoxGeometry(.11,.04,.04),hair,Hd,sd*.08,.2,.17,0,0,sd*-.18);add(new T.IcosahedronGeometry(.04,0),fM(0xd98a6a),Hd,sd*.13,.02,.14,1,.7,.6);
+add(new T.IcosahedronGeometry(.06,0),hair,Hd,sd*.07,-.0,.18,1.4,.55,.8,0,0,sd*.35);add(new T.IcosahedronGeometry(.05,0),skin,Hd,sd*.2,.08,0,.5,1,.8)}
+add(new T.CylinderGeometry(.205,.215,.16,8),cap,Hd,0,.26,0);add(new T.ConeGeometry(.2,.16,8),capD,Hd,0,.42,0);add(new T.IcosahedronGeometry(.06,0),fM(0xd94a3a),Hd,0,.52,0);add(new T.CylinderGeometry(.22,.22,.05,8),capD,Hd,0,.2,0);
+// вудка і волосінь з поплавцем
+const rod=new T.Group();arms[1].F.add(rod);rod.position.set(0,-.36,.02);add(new T.CylinderGeometry(.012,.022,2.6,5),wood,rod,0,1.2,0);add(new T.CylinderGeometry(.04,.04,.05,6),dark,rod,0,.25,.04,Math.PI/2);FSH.rod=rod;
+const bob=new T.Group();scene.add(bob);add(new T.IcosahedronGeometry(.06,0),fM(0xe03a2a),bob,0,.04,0);add(new T.IcosahedronGeometry(.05,0),fM(0xf4f1ea),bob,0,-.02,0);FSH.bob=bob;
+FSH.line=new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(),new T.Vector3()]),new T.LineBasicMaterial({color:0xdddddd}));scene.add(FSH.line);
+// табуретка і відро поруч
+add(new T.CylinderGeometry(.16,.14,.3,6),fM(0x5a7f9a),R,-.55,.15,-.15);add(new T.CylinderGeometry(.17,.17,.03,6),fM(0x4a6a82),R,-.55,.3,-.15);
+R.position.set(FSH.x,FSH.y,FSH.z);R.rotation.y=FSH.h;FSH.bx=FSH.x+Math.sin(FSH.h)*5.2;FSH.bz=FSH.z+Math.cos(FSH.h)*5.2})();
+const FSAY=['Тихше, бо рибу сполохаєш.','Тут водиться щука завбільшки з весло. Я її бачив. Двічі.','Найкраще клює на світанку, поки вовки ще сплять.','Вночі до води приходять хижаки. Тримай рушницю напоготові.','Торговець за обсидіан платить щедро. А за рибу — ні копійки, скнара.','Колись я ходив у льодовик. Повернувся без шапки і з новою повагою до мамонтів.','Багаття — найкращий друг рибалки. Друге місце — термос.','Бачиш поплавець? От і я не бачу. Значить, клює!'];
+function nearFs(){if(!FSH.ok)return false;const dx=FSH.x-p.x,dz=FSH.z-p.z,d=Math.hypot(dx,dz);if(d>2.6||Math.abs(p.y-FSH.y)>1.6)return false;return d<1.1||(dx*-Math.sin(yaw)+dz*-Math.cos(yaw))/d>.45}
+function fsTalk(){FSH.say=(FSH.say+1+Math.floor(Math.random()*(FSAY.length-1)))%FSAY.length;pt='Рибалка: «'+FSAY[FSH.say]+'»';mt=4.5}
+const fsV1=new T.Vector3(),fsV2=new T.Vector3();
+function fsStep(dt){if(!FSH.ok)return;FSH.t+=dt;const d=Math.hypot(FSH.x-p.x,FSH.z-p.z);FSH.g.visible=d<200;FSH.bob.visible=FSH.line.visible=d<120;if(d>200)return;
+if(d<.6&&d>1e-3){p.x=FSH.x+(p.x-FSH.x)/d*.6;p.z=FSH.z+(p.z-FSH.z)/d*.6}
+if(FSH.pull<=0&&Math.random()<dt/12)FSH.pull=1.4;let pl=0;if(FSH.pull>0){FSH.pull-=dt;pl=Math.sin(Math.min(1,(1.4-FSH.pull)/1.4)*Math.PI);if(FSH.pull<=0)puff(FSH.bx,WL+.1,FSH.bz,[.75,.85,.95])}
+const t=FSH.t,[L,Rr]=FSH.arms;Rr.A.rotation.x=-.9-pl*.5;Rr.F.rotation.x=-.5+Math.sin(t*1.3)*.04;FSH.rod.rotation.x=.4-pl*.3;L.A.rotation.x=-.2+Math.sin(t*.7)*.05;L.A.rotation.z=-.15;L.F.rotation.x=-.9;
+if(d<7){const lw=Math.atan2(p.x-FSH.x,p.z-FSH.z)-FSH.h,lp=((lw+Math.PI)%6.283+6.283)%6.283-Math.PI;FSH.head.rotation.y+=(cl(lp,-.9,.9)-FSH.head.rotation.y)*Math.min(1,dt*4)}else FSH.head.rotation.y+=(Math.sin(t*.25)*.3-FSH.head.rotation.y)*Math.min(1,dt*2);
+const by=WL+.02+Math.sin(t*2.1)*.02-pl*.12;FSH.bob.position.set(FSH.bx,by,FSH.bz);FSH.rod.updateMatrixWorld();fsV1.set(0,1.3,0).applyMatrix4(FSH.rod.children[0].matrixWorld);
+const pa=FSH.line.geometry.attributes.position;pa.setXYZ(0,fsV1.x,fsV1.y,fsV1.z);pa.setXYZ(1,FSH.bx,by+.08,FSH.bz);pa.needsUpdate=true;FSH.line.geometry.computeBoundingSphere()}
 //@@Малюємо мапу
 // ===== Міні-карта =====
 const MMS=300,MMW=1200,mmT=document.createElement('canvas');mmT.width=MMS;mmT.height=MMS*2;
